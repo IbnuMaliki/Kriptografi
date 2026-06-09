@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}CipherX — Cryptography Suite{% endblock %}
+{% block content %}
+<div class="hero-section">
+  <div class="hero-badge">CLASSIFIED SYSTEM</div>
+  <h1 class="hero-title">
+    <span class="glitch" data-text="CRYPTOGRAPHY">CRYPTOGRAPHY</span>
+    <br>
+    <span class="hero-sub">SUITE</span>
+  </h1>
+  <p class="hero-desc">
+    Platform enkripsi &amp; dekripsi berbasis algoritma kriptografi klasik.<br>
+    Lindungi pesan Anda dengan sandi militer-grade.
+  </p>
+
+  <div class="algo-marquee">
+    <span>CAESAR CIPHER</span>
+    <span class="sep">◆</span>
+    <span>VIGENERE CIPHER</span>
+    <span class="sep">◆</span>
+    <span>COLUMNAR TRANSPOSITION</span>
+    <span class="sep">◆</span>
+    <span>CAESAR CIPHER</span>
+    <span class="sep">◆</span>
+    <span>VIGENERE CIPHER</span>
+    <span class="sep">◆</span>
+    <span>COLUMNAR TRANSPOSITION</span>
+    <span class="sep">◆</span>
+  </div>
+
+  <div class="cta-grid">
+    <a href="/encrypt" class="cta-card cta-encrypt">
+      <div class="cta-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          <circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div class="cta-content">
+        <div class="cta-label">PROTOKOL</div>
+        <div class="cta-title">ENKRIPSI</div>
+        <div class="cta-desc">Ubah plaintext menjadi ciphertext yang aman</div>
+      </div>
+      <div class="cta-arrow">→</div>
+    </a>
+
+    <a href="/decrypt" class="cta-card cta-decrypt">
+      <div class="cta-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+          <circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div class="cta-content">
+        <div class="cta-label">PROTOKOL</div>
+        <div class="cta-title">DEKRIPSI</div>
+        <div class="cta-desc">Pulihkan ciphertext kembali ke plaintext asli</div>
+      </div>
+      <div class="cta-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="algo-grid">
+    <div class="algo-card" data-algo="caesar" tabindex="0" role="button">
+      <div class="algo-num">01</div>
+      <div class="algo-name">CAESAR</div>
+      <div class="algo-type">SUBSTITUSI</div>
+      <p>Geser setiap huruf dalam alfabet sejumlah posisi yang ditentukan oleh key numerik.</p>
+      <div class="algo-card-hint">KLIK UNTUK DETAIL &amp; SIMULASI →</div>
+    </div>
+    <div class="algo-card" data-algo="vigenere" tabindex="0" role="button">
+      <div class="algo-num">02</div>
+      <div class="algo-name">VIGENÈRE</div>
+      <div class="algo-type">SUBSTITUSI POLIALFABETIK</div>
+      <p>Enkripsi menggunakan serangkaian Caesar cipher dengan kunci kata yang berulang.</p>
+      <div class="algo-card-hint">KLIK UNTUK DETAIL &amp; SIMULASI →</div>
+    </div>
+    <div class="algo-card" data-algo="columnar" tabindex="0" role="button">
+      <div class="algo-num">03</div>
+      <div class="algo-name">COLUMNAR</div>
+      <div class="algo-type">TRANSPOSISI</div>
+      <p>Susun teks dalam grid lalu baca kolom berdasarkan urutan alfabet dari kata kunci.</p>
+      <div class="algo-card-hint">KLIK UNTUK DETAIL &amp; SIMULASI →</div>
+    </div>
+  </div>
+
+  <!-- ── MODAL ── -->
+  <div id="algoModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <span class="modal-num" id="modalNum">01</span>
+          <div>
+            <div class="modal-algo-type" id="modalType">SUBSTITUSI</div>
+            <div class="modal-algo-name" id="modalName">CAESAR CIPHER</div>
+          </div>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="penjelasan">PENJELASAN</button>
+        <button class="modal-tab" data-tab="cara-kerja">CARA KERJA</button>
+        <button class="modal-tab" data-tab="simulasi">SIMULASI</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab: Penjelasan -->
+        <div class="tab-panel active" id="tab-penjelasan">
+          <div id="modalDesc"></div>
+        </div>
+
+        <!-- Tab: Cara Kerja -->
+        <div class="tab-panel" id="tab-cara-kerja">
+          <div id="modalSteps"></div>
+        </div>
+
+        <!-- Tab: Simulasi -->
+        <div class="tab-panel" id="tab-simulasi">
+          <div class="sim-controls">
+            <div class="sim-field">
+              <label class="sim-label">INPUT TEKS</label>
+              <input type="text" id="simInput" class="sim-input" placeholder="Contoh: HELLO" maxlength="20" />
+            </div>
+            <div class="sim-field">
+              <label class="sim-label" id="simKeyLabel">KEY (angka)</label>
+              <input type="text" id="simKey" class="sim-input" placeholder="Contoh: 3" maxlength="20" />
+            </div>
+            <button id="simRunBtn" class="sim-run-btn">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              JALANKAN
+            </button>
+          </div>
+          <div id="simVisual" class="sim-visual"></div>
+          <div id="simResult" class="sim-result" style="display:none">
+            <div class="sim-result-row">
+              <span class="sim-result-label">INPUT</span>
+              <span class="sim-result-val" id="simResultInput"></span>
+            </div>
+            <div class="sim-result-row">
+              <span class="sim-result-label">KEY</span>
+              <span class="sim-result-val" id="simResultKey"></span>
+            </div>
+            <div class="sim-result-row">
+              <span class="sim-result-label">OUTPUT</span>
+              <span class="sim-result-val green" id="simResultOutput"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a id="modalGoEncrypt" href="/encrypt" class="modal-action-btn btn-switch-encrypt">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          ENKRIPSI SEKARANG
+        </a>
+        <a id="modalGoDecrypt" href="/decrypt" class="modal-action-btn btn-switch">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+          DEKRIPSI SEKARANG
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}
